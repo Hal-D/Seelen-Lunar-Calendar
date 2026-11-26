@@ -1,0 +1,26 @@
+{
+  "name": "seelen-lunar-calendar",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Seelen UI lunar calendar popup for the toolbar date",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Hal-D/Seelen-Lunar-Calendar"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build.mjs",
+    "preview:shot": "npm run build && node scripts/preview-shot.mjs",
+    "package": "npm run build && npm test && node scripts/package.mjs"
+  },
+  "dependencies": {
+    "@seelen-ui/lib": "2.8.4",
+    "lunar-javascript": "^1.7.8"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "puppeteer-core": "^24.0.0"
+  }
+}

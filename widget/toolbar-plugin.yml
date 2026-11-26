@@ -1,0 +1,20 @@
+# Shows the date like @seelen/tb-calendar-popup; clicking it opens this lunar popup
+# instead of the built-in calendar. Disable the built-in "Calendar" module after enabling this one.
+id: "@hal-d/tb-lunar-calendar"
+metadata:
+  displayName:
+    en: Date (Lunar)
+    zh-CN: 日期（农历）
+    zh-TW: 日期（農曆）
+  description:
+    en: Shows the date; click it to open a calendar with lunar dates and holidays.
+    zh-CN: 显示日期；点击后打开带农历和节假日的日历。
+    zh-TW: 顯示日期；點擊後開啟含農曆與節假日的日曆。
+icon: FaCalendar
+target: "@seelen/fancy-toolbar"
+plugin:
+  scopes:
+    - Date
+  template: return date
+  onClickV2: |-
+    trigger("@hal-d/lunar-calendar");

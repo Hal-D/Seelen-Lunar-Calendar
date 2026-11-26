@@ -1,0 +1,34 @@
+id: "@hal-d/lunar-calendar"
+icon: FaCalendar
+metadata:
+  displayName: !extend i18n/display_name.yml
+  description: !extend i18n/description.yml
+  tags:
+    - calendar
+    - lunar
+    - toolbar
+    - chinese
+    - holiday
+    - festival
+  appTargetVersion: [2, 8, 11]
+preset: Popup
+instances: Single
+# Same as @seelen/calendar-popup: created on first open, closed after hiding.
+lazy: true
+# Official popups use hidden: true because @seelen/* widgets are enabled by
+# default. Third-party widgets are disabled until the user turns them on, and
+# trigger() silently fails on a disabled widget. Keep this visible in the
+# Settings sidebar so the "启用此部件" switch and widget settings are easy to find.
+hidden: false
+loader: ThirdParty
+html: !include index.html
+js: !include index.js
+css: !include index.css
+settings:
+  - type: switch
+    key: reverseWheel
+    label: !extend i18n/settings/reverse-wheel.yml
+    description: !extend i18n/settings/reverse-wheel-description.yml
+    defaultValue: false
+plugins:
+  - !extend ./toolbar-plugin.yml
