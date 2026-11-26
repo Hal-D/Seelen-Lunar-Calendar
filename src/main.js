@@ -55,8 +55,8 @@ async function loadHolidayOverride(cal) {
   }
 
   // Keep years the user already has (they may have edited them). Append any
-  // newly bundled years, such as 2027 after upgrading from v1.0.x, and write
-  // the merged file back so later edits can be made in one place.
+  // newly bundled years and write the merged file back so later edits can be
+  // made in one place.
   const merged = mergeHolidayDocs(cal.bundledHolidays, userDoc);
   const shouldWrite = !userDoc || missingBundledYears(cal.bundledHolidays, userDoc).length > 0;
   if (!shouldWrite) return;

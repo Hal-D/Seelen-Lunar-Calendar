@@ -5,8 +5,8 @@ import { spawnSync } from "node:child_process";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const version = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
-const stage = join(root, "release/zen-lunar-calendar");
-const zipName = `zen-lunar-calendar-v${version}.zip`;
+const stage = join(root, "release/seelen-lunar-calendar");
+const zipName = `seelen-lunar-calendar-v${version}.zip`;
 const zipPath = join(root, "release", zipName);
 
 rmSync(stage, { recursive: true, force: true });
@@ -31,7 +31,7 @@ const script = `
 import zipfile
 from pathlib import Path
 root = Path(${JSON.stringify(join(root, "release"))})
-src = root / "zen-lunar-calendar"
+src = root / "seelen-lunar-calendar"
 zip_path = root / ${JSON.stringify(zipName)}
 with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as z:
     for p in src.rglob("*"):

@@ -1,26 +1,15 @@
-# Store listing copy (English)
+# Lunar Calendar
 
-Use these as the English `displayName` / `description` (and as the website form’s English fields). The website form edits English; full translations already live in the YAML (`en`, `zh-CN`, `zh-TW`).
+A toolbar calendar popup for Seelen UI. It follows the built-in calendar, with a lunar date under each day. Solar terms and common traditional festivals replace that line; official rest days are marked 休 and makeup workdays 班. Lunar dates are computed on your machine. No network access. Requires Seelen UI 2.8.11 or later.
 
-## Display name
+Features: lunar date on every day (month name on the first day of a lunar month), solar terms and common festivals, mainland China public holidays for 2026 and 2027, month navigation by arrows or mouse wheel, and a jump back to today. Start of week and light/dark theme follow Seelen.
 
-Lunar Calendar
+After install, enable the toolbar module “日期（农历）” / Date (Lunar) and disable the built-in Calendar. Click the toolbar date to open the popup; click again, click outside, or press Esc to close. The footer shows the selected day’s full lunar date and the countdown to the next solar term or common festival. A store install enables the widget. If you copied it into the widgets folder yourself, turn on “Enable this widget” in Settings first.
 
-## Short description (metadata / form)
+Settings → Lunar Calendar → “Reverse month scroll”. By default, wheel down goes to the previous month; when on, wheel down goes to the next month. The change applies immediately.
 
-A compact toolbar calendar popup with Chinese lunar dates, solar terms, traditional festivals, and official mainland China public holidays (including makeup workdays). All calendar data is computed locally — no network requests.
+Statutory holidays are transcribed from State Council notices on gov.cn. To edit dates or add a year, change `%APPDATA%\com.seelen.seelen-ui\data\hal-d-lunar-calendar\holidays.json` (the folder name comes from widget id `@hal-d/lunar-calendar`). Years you already have are kept; missing bundled years are filled in the next time the popup opens. `rest` is a holiday, `work` is a makeup workday.
 
-## Longer listing text (paste if the site allows a longer description)
+Source: https://github.com/Hal-D/Seelen-Lunar-Calendar
 
-A compact calendar popup for the Seelen UI toolbar. It looks and behaves like the built-in calendar, with a little extra room in each cell for lunar information.
-
-- Lunar date under every day (month name on the first day of a lunar month)
-- Solar terms and common traditional festivals replace that line when they occur
-- Official mainland China public holidays marked 休, makeup workdays marked 班 (2026 and 2027 bundled; later years can be added in a local file)
-- Flip months with the arrows, the Home button, or the mouse wheel (optional reverse-wheel setting)
-- Follows Seelen’s start-of-week setting and the current light/dark theme
-- No internet access is required after installation
-
-Requires Seelen UI 2.8.11 or later. After a store install, enable the toolbar module “Date (Lunar)” and disable the built-in Calendar module if you want this popup to replace it.
-
-Suggested tags: calendar, lunar, toolbar, chinese, holiday, festival
+License: AGPL-3.0-only, because this widget bundles `@seelen-ui/lib` (also AGPL-3.0-only). Lunar calculations use lunar-javascript by 6tail (MIT).

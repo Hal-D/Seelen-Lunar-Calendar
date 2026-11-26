@@ -51,8 +51,8 @@ export function mergeHolidayDocs(base, override) {
 
 /**
  * Years present in the bundled document but absent from the user copy.
- * Used to decide whether the data-folder file should be updated on upgrade
- * without overwriting years the user already has (and may have edited).
+ * Newly bundled years can be appended without replacing years the user
+ * already has (and may have edited).
  */
 export function missingBundledYears(bundled, user) {
   const bundledYears = Object.keys(bundled?.years || {});
